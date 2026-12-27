@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module src.gui.canvas_renderer</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="src.html" class="white">src</a>.<a href="src.gui.html" class="white">gui</a>.canvas_renderer</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:///c:/users/flora%20andrei/documents/proiecte%20laborator%20metode%20avansate%20de%20programare%20anul%201%202026/wave%20duality%20of%20light/src/gui/canvas_renderer.py">c:\users\flora andrei\documents\proiecte laborator metode avansate de programare anul 1 2026\wave duality of light\src\gui\canvas_renderer.py</a></td></tr></table>
+    <p><span class="code">2D&nbsp;Tkinter&nbsp;Canvas&nbsp;renderer&nbsp;for&nbsp;the&nbsp;Double-Slit&nbsp;Experiment&nbsp;simulation.<br>
+&nbsp;<br>
+Pure&nbsp;presentation&nbsp;layer:&nbsp;reads&nbsp;a&nbsp;read-only&nbsp;SimulationSnapshot&nbsp;and&nbsp;draws:<br>
+1.&nbsp;The&nbsp;wave&nbsp;field&nbsp;(color-coded&nbsp;amplitude)&nbsp;on&nbsp;the&nbsp;main&nbsp;simulation&nbsp;grid.<br>
+2.&nbsp;The&nbsp;electron/photon&nbsp;beam&nbsp;gun&nbsp;source,&nbsp;solid&nbsp;barrier&nbsp;wall&nbsp;with&nbsp;slits,&nbsp;and&nbsp;detector&nbsp;icon.<br>
+3.&nbsp;Individual&nbsp;particle&nbsp;impacts&nbsp;and&nbsp;an&nbsp;intensity/hit&nbsp;histogram&nbsp;on&nbsp;the&nbsp;right&nbsp;screen&nbsp;panel.</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="tkinter.html">tkinter</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="src.gui.canvas_renderer.html#DoubleSlitCanvasRenderer">DoubleSlitCanvasRenderer</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="DoubleSlitCanvasRenderer">class <strong>DoubleSlitCanvasRenderer</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#DoubleSlitCanvasRenderer">DoubleSlitCanvasRenderer</a>(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;canvas:&nbsp;tk.Canvas,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;cell_size:&nbsp;int&nbsp;=&nbsp;6,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;histogram_width:&nbsp;int&nbsp;=&nbsp;160<br>
+)&nbsp;-&amp;gt;&nbsp;None<br>
+&nbsp;<br>
+Draws&nbsp;SimulationSnapshot&nbsp;frames&nbsp;onto&nbsp;a&nbsp;Tkinter&nbsp;Canvas.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="DoubleSlitCanvasRenderer-__init__"><strong>__init__</strong></a>(
+    self,
+    canvas: tk.Canvas,
+    cell_size: int = 6,
+    histogram_width: int = 160
+) -&gt; None</dt><dd><span class="code">Initializes&nbsp;the&nbsp;renderer.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;canvas:&nbsp;Target&nbsp;Tkinter&nbsp;Canvas&nbsp;widget.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;cell_size:&nbsp;Pixel&nbsp;size&nbsp;of&nbsp;each&nbsp;grid&nbsp;cell.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;histogram_width:&nbsp;Width&nbsp;in&nbsp;pixels&nbsp;reserved&nbsp;for&nbsp;the&nbsp;right-side&nbsp;detection&nbsp;histogram.</span></dd></dl>
+
+<dl><dt><a name="DoubleSlitCanvasRenderer-render"><strong>render</strong></a>(self, snapshot: SimulationSnapshot) -&gt; None</dt><dd><span class="code">Clears&nbsp;and&nbsp;redraws&nbsp;the&nbsp;entire&nbsp;frame&nbsp;from&nbsp;a&nbsp;SimulationSnapshot.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table></td></tr></table>
+</body></html>

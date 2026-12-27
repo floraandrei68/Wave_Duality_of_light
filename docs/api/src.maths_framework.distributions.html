@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module src.maths_framework.distributions</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="src.html" class="white">src</a>.<a href="src.maths_framework.html" class="white">maths_framework</a>.distributions</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:///c:/users/flora%20andrei/documents/proiecte%20laborator%20metode%20avansate%20de%20programare%20anul%201%202026/wave%20duality%20of%20light/src/maths_framework/distributions.py">c:\users\flora andrei\documents\proiecte laborator metode avansate de programare anul 1 2026\wave duality of light\src\maths_framework\distributions.py</a></td></tr></table>
+    <p><span class="code">Custom&nbsp;probability&nbsp;distribution&nbsp;and&nbsp;sampling&nbsp;module&nbsp;built&nbsp;from&nbsp;scratch.<br>
+&nbsp;<br>
+Provides&nbsp;utilities&nbsp;to&nbsp;normalize&nbsp;raw&nbsp;wave&nbsp;intensity&nbsp;profiles&nbsp;(|psi|^2)&nbsp;into<br>
+discrete&nbsp;probability&nbsp;distributions,&nbsp;build&nbsp;cumulative&nbsp;distribution&nbsp;functions&nbsp;(CDF),<br>
+compute&nbsp;statistical&nbsp;moments,&nbsp;and&nbsp;draw&nbsp;stochastic&nbsp;particle&nbsp;impact&nbsp;positions&nbsp;via<br>
+inverse&nbsp;transform&nbsp;sampling.</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="math.html">math</a><br>
+</td><td class="multicolumn"><a href="random.html">random</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-compute_cdf"><strong>compute_cdf</strong></a>(probabilities: Sequence[float]) -&gt; List[float]</dt><dd><span class="code">Computes&nbsp;the&nbsp;Cumulative&nbsp;Distribution&nbsp;Function&nbsp;(CDF)&nbsp;from&nbsp;weights&nbsp;or&nbsp;probabilities.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;probabilities:&nbsp;Non-negative&nbsp;sequence&nbsp;representing&nbsp;a&nbsp;PMF&nbsp;or&nbsp;unnormalized&nbsp;weights.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;List[float]:&nbsp;Monotonically&nbsp;non-decreasing&nbsp;CDF&nbsp;ending&nbsp;at&nbsp;1.0.</span></dd></dl>
+ <dl><dt><a name="-distribution_mean"><strong>distribution_mean</strong></a>(weights: Sequence[float]) -&gt; float</dt><dd><span class="code">Computes&nbsp;the&nbsp;expected&nbsp;index&nbsp;E[X]&nbsp;=&nbsp;sum(i&nbsp;*&nbsp;P(i))&nbsp;of&nbsp;a&nbsp;discrete&nbsp;distribution.</span></dd></dl>
+ <dl><dt><a name="-distribution_variance"><strong>distribution_variance</strong></a>(weights: Sequence[float]) -&gt; float</dt><dd><span class="code">Computes&nbsp;the&nbsp;variance&nbsp;Var(X)&nbsp;=&nbsp;E[(X&nbsp;-&nbsp;mu)^2]&nbsp;of&nbsp;a&nbsp;discrete&nbsp;distribution.</span></dd></dl>
+ <dl><dt><a name="-normalize_distribution"><strong>normalize_distribution</strong></a>(weights: Sequence[float]) -&gt; List[float]</dt><dd><span class="code">Normalizes&nbsp;a&nbsp;sequence&nbsp;of&nbsp;non-negative&nbsp;weights&nbsp;into&nbsp;probabilities&nbsp;summing&nbsp;to&nbsp;1.<br>
+&nbsp;<br>
+If&nbsp;all&nbsp;weights&nbsp;are&nbsp;zero,&nbsp;returns&nbsp;a&nbsp;uniform&nbsp;distribution&nbsp;as&nbsp;a&nbsp;safe&nbsp;fallback<br>
+to&nbsp;avoid&nbsp;division&nbsp;by&nbsp;zero&nbsp;during&nbsp;early&nbsp;simulation&nbsp;frames.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;weights:&nbsp;Sequence&nbsp;of&nbsp;non-negative&nbsp;intensity&nbsp;values&nbsp;(e.g.,&nbsp;|psi(y)|^2).<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;List[float]:&nbsp;Discrete&nbsp;probability&nbsp;mass&nbsp;function&nbsp;summing&nbsp;to&nbsp;1.0.</span></dd></dl>
+ <dl><dt><a name="-sample_index_from_cdf"><strong>sample_index_from_cdf</strong></a>(cdf: Sequence[float], rng: Optional[random.Random] = None) -&gt; int</dt><dd><span class="code">Draws&nbsp;a&nbsp;discrete&nbsp;index&nbsp;from&nbsp;a&nbsp;precomputed&nbsp;CDF&nbsp;using&nbsp;binary&nbsp;search.<br>
+&nbsp;<br>
+Implements&nbsp;inverse&nbsp;transform&nbsp;sampling:&nbsp;draws&nbsp;u&nbsp;~&nbsp;U(0,&nbsp;1)&nbsp;and&nbsp;finds&nbsp;the<br>
+smallest&nbsp;index&nbsp;i&nbsp;such&nbsp;that&nbsp;CDF[i]&nbsp;&gt;=&nbsp;u.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;cdf:&nbsp;Non-empty&nbsp;monotonically&nbsp;non-decreasing&nbsp;CDF&nbsp;ending&nbsp;at&nbsp;1.0.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;rng:&nbsp;Optional&nbsp;random.Random&nbsp;instance&nbsp;for&nbsp;reproducible&nbsp;sampling.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;int:&nbsp;Sampled&nbsp;index&nbsp;in&nbsp;[0,&nbsp;len(cdf)&nbsp;-&nbsp;1].<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;If&nbsp;cdf&nbsp;is&nbsp;empty&nbsp;or&nbsp;contains&nbsp;invalid&nbsp;probability&nbsp;values.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;TypeError:&nbsp;If&nbsp;cdf&nbsp;is&nbsp;not&nbsp;a&nbsp;list&nbsp;or&nbsp;tuple.</span></dd></dl>
+ <dl><dt><a name="-sample_positions"><strong>sample_positions</strong></a>(
+    weights: Sequence[float],
+    count: int,
+    rng: Optional[random.Random] = None
+) -&gt; List[int]</dt><dd><span class="code">Draws&nbsp;multiple&nbsp;independent&nbsp;indices&nbsp;proportional&nbsp;to&nbsp;the&nbsp;given&nbsp;weights.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;weights:&nbsp;Non-negative&nbsp;intensity&nbsp;weights.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;count:&nbsp;Number&nbsp;of&nbsp;samples&nbsp;to&nbsp;draw&nbsp;(must&nbsp;be&nbsp;&gt;=&nbsp;0).<br>
+&nbsp;&nbsp;&nbsp;&nbsp;rng:&nbsp;Optional&nbsp;random.Random&nbsp;instance&nbsp;for&nbsp;deterministic&nbsp;tests.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;List[int]:&nbsp;List&nbsp;of&nbsp;sampled&nbsp;indices&nbsp;of&nbsp;length&nbsp;`count`.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;TypeError:&nbsp;If&nbsp;count&nbsp;is&nbsp;not&nbsp;an&nbsp;integer.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;If&nbsp;count&nbsp;is&nbsp;negative.</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>List</strong> = typing.List<br>
+<strong>Optional</strong> = typing.Optional<br>
+<strong>Sequence</strong> = typing.Sequence</td></tr></table>
+</body></html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module src.services.simulation_service</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="src.html" class="white">src</a>.<a href="src.services.html" class="white">services</a>.simulation_service</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:///c:/users/flora%20andrei/documents/proiecte%20laborator%20metode%20avansate%20de%20programare%20anul%201%202026/wave%20duality%20of%20light/src/services/simulation_service.py">c:\users\flora andrei\documents\proiecte laborator metode avansate de programare anul 1 2026\wave duality of light\src\services\simulation_service.py</a></td></tr></table>
+    <p><span class="code">Core&nbsp;simulation&nbsp;service&nbsp;orchestrating&nbsp;the&nbsp;2D&nbsp;Double-Slit&nbsp;Experiment.<br>
+&nbsp;<br>
+Connects&nbsp;the&nbsp;custom&nbsp;maths&nbsp;framework&nbsp;(WaveSolver2D,&nbsp;probability&nbsp;distributions)<br>
+with&nbsp;strict&nbsp;configuration&nbsp;validation,&nbsp;exposing&nbsp;a&nbsp;clean&nbsp;API&nbsp;for&nbsp;the&nbsp;GUI&nbsp;layer.</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="math.html">math</a><br>
+</td><td class="multicolumn"><a href="random.html">random</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="src.services.simulation_service.html#DoubleSlitSimulationService">DoubleSlitSimulationService</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="DoubleSlitSimulationService">class <strong>DoubleSlitSimulationService</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#DoubleSlitSimulationService">DoubleSlitSimulationService</a>(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;config:&nbsp;Optional[SimulationConfig]&nbsp;=&nbsp;None,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;rng:&nbsp;Optional[random.Random]&nbsp;=&nbsp;None<br>
+)&nbsp;-&amp;gt;&nbsp;None<br>
+&nbsp;<br>
+Manages&nbsp;state,&nbsp;physics&nbsp;stepping,&nbsp;and&nbsp;particle&nbsp;detection&nbsp;for&nbsp;the&nbsp;simulation.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="DoubleSlitSimulationService-__init__"><strong>__init__</strong></a>(
+    self,
+    config: Optional[SimulationConfig] = None,
+    rng: Optional[random.Random] = None
+) -&gt; None</dt><dd><span class="code">Initializes&nbsp;the&nbsp;simulation&nbsp;service&nbsp;with&nbsp;a&nbsp;validated&nbsp;configuration.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;config:&nbsp;Optional&nbsp;SimulationConfig.&nbsp;Defaults&nbsp;to&nbsp;standard&nbsp;double-slit&nbsp;setup.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;rng:&nbsp;Optional&nbsp;random.Random&nbsp;instance&nbsp;for&nbsp;deterministic&nbsp;testing.</span></dd></dl>
+
+<dl><dt><a name="DoubleSlitSimulationService-reset"><strong>reset</strong></a>(self) -&gt; None</dt><dd><span class="code">Clears&nbsp;the&nbsp;wave&nbsp;field&nbsp;and&nbsp;all&nbsp;accumulated&nbsp;particle&nbsp;detections.</span></dd></dl>
+
+<dl><dt><a name="DoubleSlitSimulationService-step"><strong>step</strong></a>(self, num_substeps: int = 1) -&gt; SimulationSnapshot</dt><dd><span class="code">Advances&nbsp;the&nbsp;simulation&nbsp;by&nbsp;`num_substeps`&nbsp;PDE&nbsp;iterations&nbsp;and&nbsp;samples&nbsp;particles.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;num_substeps:&nbsp;Number&nbsp;of&nbsp;PDE&nbsp;time&nbsp;steps&nbsp;to&nbsp;advance&nbsp;(must&nbsp;be&nbsp;&gt;=&nbsp;1).<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;SimulationSnapshot:&nbsp;Read-only&nbsp;frame&nbsp;state&nbsp;ready&nbsp;for&nbsp;GUI&nbsp;rendering.</span></dd></dl>
+
+<dl><dt><a name="DoubleSlitSimulationService-update_config"><strong>update_config</strong></a>(self, new_config: SimulationConfig) -&gt; None</dt><dd><span class="code">Validates&nbsp;and&nbsp;applies&nbsp;a&nbsp;new&nbsp;simulation&nbsp;configuration.<br>
+&nbsp;<br>
+If&nbsp;grid&nbsp;dimensions&nbsp;change,&nbsp;re-initializes&nbsp;the&nbsp;PDE&nbsp;solver&nbsp;completely.</span></dd></dl>
+
+<hr>
+Readonly properties defined here:<br>
+<dl><dt><strong>config</strong></dt>
+<dd><span class="code">Returns&nbsp;the&nbsp;current&nbsp;validated&nbsp;SimulationConfig.</span></dd>
+</dl>
+<dl><dt><strong>total_particles</strong></dt>
+<dd><span class="code">Returns&nbsp;the&nbsp;total&nbsp;number&nbsp;of&nbsp;particles&nbsp;detected&nbsp;on&nbsp;the&nbsp;screen.</span></dd>
+</dl>
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>List</strong> = typing.List<br>
+<strong>Optional</strong> = typing.Optional<br>
+<strong>Tuple</strong> = typing.Tuple</td></tr></table>
+</body></html>

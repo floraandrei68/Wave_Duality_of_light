@@ -121,7 +121,7 @@ class TestThomasAlgorithm(unittest.TestCase):
             lower=[1.0, 1.0],
             diag=[2.0, 3.0, 2.0],
             upper=[1.0, 1.0],
-            rhs=[5.0, 10.0, 8.0],
+            rhs=[4.0, 10.0, 8.0],
         )
         for computed, expected in zip(x, [1.0, 2.0, 3.0]):
             self.assertAlmostEqual(computed, expected, places=9)

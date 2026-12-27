@@ -1,0 +1,11 @@
+Name                                    Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------------------------------------
+src\maths_framework\complex_num.py         96      0     26      0   100%
+src\maths_framework\distributions.py       66      0     30      0   100%
+src\maths_framework\linear_algebra.py     140      0     64      0   100%
+src\maths_framework\pde_solver.py         126      0     54      1    99%   170->exit
+src\services\models.py                     31      0      0      0   100%
+src\services\simulation_service.py        100      0     28      2    98%   88->87, 109->122
+src\services\validators.py                 59      0     26      0   100%
+-----------------------------------------------------------------------------------
+TOTAL                                     618      0    228      3    99%
